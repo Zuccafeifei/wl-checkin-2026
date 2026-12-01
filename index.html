@@ -132,6 +132,7 @@
   .cell.done{background:#e8fbf3; border-color:#a7f3d0; color:#0f9d63; font-weight:700;}
   .cell.miss{background:#fff1f2; border-color:#fecdd3; color:#e0707a;}
   .cell.today{border:2px solid var(--purple); box-shadow:0 0 0 3px rgba(167,139,250,.15);}
+  .cell.settle{background:#fff7ed; border-color:#fdba74; color:#c2410c; font-weight:700;}
   .cell b{font-size:12px;}
   .cell i{font-style:normal; font-size:9px; margin-top:1px;}
 
@@ -202,7 +203,7 @@
       <div class="h-title">🍑 秋日减重挑战</div>
       <div class="h-sub" id="hSub">—</div>
     </div>
-    <div class="cd"><b id="cdDays">--</b><span>剩余天数</span></div>
+    <div class="cd"><b id="cdDays">--</b><span id="cdLabel">剩余天数</span></div>
   </div>
   <div class="range">
     <span id="rangeL">📅 今天是第 1 天</span>
@@ -443,7 +444,7 @@
       <div class="plan-sec">
         <h4>💰 罚款计算</h4>
         <ul>
-          <li>到期日：<b id="ruleEnd">—</b>（以当天晨重为准）</li>
+          <li>挑战期：<b id="ruleEnd">—</b>；结算以 <b id="ruleSettle" style="color:#e0707a">—</b> 称重结果为准</li>
           <li>未达标罚款上限：<b>500 元</b></li>
           <li>公式：罚款 = 未达标斤数 ÷ 应减斤数 × 500 元</li>
           <li>例：<span id="fineExample">—</span></li>
@@ -486,7 +487,7 @@
 
 <script>
 /* ============ 基础配置 ============ */
-var START = '2026-12-01', END = '2026-12-31', FINE = 500;
+var START = '2026-12-01', END = '2026-12-30', SETTLE = '2026-12-31', FINE = 500;
 var PEOPLE = {
   '林莘妮': {start:64.95, goal:61.0, emoji:'🦋'},
   '杨莉荣': {start:57.55, goal:54.0, emoji:'🌸'},
@@ -736,7 +737,9 @@ function renderStatic(){
   var pn=document.getElementById('planNote');
   if(pn) pn.innerHTML='※ 匀速达标法：总减重量 ÷ '+(T+1)+'天，建议前两周多减一点，给平台期留缓冲。';
   var re=document.getElementById('ruleEnd');
-  if(re) re.textContent=em+'月'+ed+'日';
+  if(re) re.textContent=sm+'月'+sd+'日 — '+em+'月'+ed+'日';
+  var rset=document.getElementById('ruleSettle');
+  if(rset){ var xm=+SETTLE.slice(5,7), xd=+SETTLE.slice(8,10); rset.textContent=xm+'月'+xd+'日上午'; }
   var fe=document.getElementById('fineExample');
   if(fe){
     var c=PEOPLE['杨莉荣'], need=(c.start-c.goal)*2, half=(need/2).toFixed(2);
@@ -749,7 +752,7 @@ function recsOf(p){ var db=loadAll(); return (db[p] && db[p].records) || {}; }
 function missedDates(p){            // 从开始日到今天，所有没打卡的日期
   var rs=recsOf(p), out=[], today=todayStr();
   if(diffDays(START, today) < 0) return out;
-  var last = diffDays(END, today) >= 0 ? today : END;
+  var last = diffDays(SETTLE, today) >= 0 ? today : SETTLE;
   var d = parseD(START), stop = parseD(last);
   while(d <= stop){ var s=ymd(d); if(!rs[s]) out.push(s); d.setDate(d.getDate()+1); }
   return out;
@@ -768,11 +771,15 @@ function scrollToForm(){
 function renderMiss(){
   var el=document.getElementById('missRemind'); if(!el) return;
   var rs=recsOf(cur), today=todayStr(), hr=new Date().getHours();
-  var inRange = diffDays(START,today)>=0 && diffDays(today,END)>=0;
+  var inRange = diffDays(START,today)>=0 && diffDays(today,SETTLE)>=0;
   if(!inRange){ el.innerHTML=''; return; }
   var all=missedDates(cur);
   var past=[]; for(var i=0;i<all.length;i++){ if(all[i]!==today) past.push(all[i]); }
   var doneToday=!!rs[today], h='';
+  if(today===SETTLE && !doneToday){
+    el.innerHTML='<div class="remind miss" onclick="scrollToForm()">🚨 <b>今天是结算日！</b><br><span style="font-weight:400">上午空腹称最后一次体重，决定最终罚款 → 点这里去称重</span></div>';
+    return;
+  }
   if(doneToday){
     if(past.length){
       var show=past.slice(-3).map(function(x){return x.slice(5).replace('-','/');}).join('、');
@@ -818,10 +825,13 @@ function notifyCheck(){
 
 function renderHeader(){
   var t=todayStr(), T=totalDays();
-  var left = Math.max(0, diffDays(t, END));
+  var isSettle = (t===SETTLE);
+  var left = isSettle ? 0 : Math.max(0, diffDays(t, END));
   var passed = Math.min(T, Math.max(0, diffDays(START, t)));
   document.getElementById('cdDays').textContent = left;
-  document.getElementById('rangeL').textContent = '📅 今天是第 ' + (passed+1) + ' / ' + (T+1) + ' 天';
+  document.getElementById('cdLabel').textContent = isSettle ? '今日结算' : '剩余天数';
+  document.getElementById('rangeL').textContent = isSettle
+    ? '📅 结算日 · 称最后一次体重' : '📅 今天是第 ' + (passed+1) + ' / ' + (T+1) + ' 天';
   document.getElementById('rangeR').textContent = '时间进度 ' + Math.round(passed/T*100) + '%';
   document.getElementById('timeBar').style.width = (passed/T*100)+'%';
   document.getElementById('tagDate').textContent = t;
@@ -892,11 +902,11 @@ function renderChart(){
   // 数据点：起始 + 所有记录
   var pts=[{d:START,w:cfg.start}];
   for(var i=0;i<ks.length;i++){ if(ks[i]!==START) pts.push({d:ks[i],w:r[ks[i]].w}); }
-  var T=totalDays();
+  var T=totalDays(), XS=diffDays(START, SETTLE);
   var ws=[]; pts.forEach(function(o){ws.push(o.w);});
   var mn=Math.min.apply(null,ws.concat([cfg.goal]))-0.5, mx=Math.max.apply(null,ws)+0.5;
   if(mx-mn<1.5){mx=mn+1.5;}
-  function X(dstr){ return PL + (diffDays(START,dstr)/T)*(W-PL-PR); }
+  function X(dstr){ return PL + (diffDays(START,dstr)/XS)*(W-PL-PR); }
   function Y(w){ return PT + (mx-w)/(mx-mn)*(H-PT-PB); }
 
   var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block">';
@@ -924,7 +934,7 @@ function renderChart(){
     s+='<circle cx="'+X(pts[m].d)+'" cy="'+Y(pts[m].w)+'" r="3" fill="#fff" stroke="#a78bfa" stroke-width="2"/>';
   }
   // X轴标签
-  [0, Math.round(T/3), Math.round(T*2/3), T].forEach(function(off){
+  [0, Math.round(XS/3), Math.round(XS*2/3), XS].forEach(function(off){
     var dd=ymd(new Date(parseD(START).getTime()+off*86400000));
     s+='<text x="'+X(dd)+'" y="'+(H-8)+'" font-size="8.5" fill="#c9b6bf" text-anchor="middle">'+dd.slice(5)+'</text>';
   });
@@ -936,6 +946,7 @@ function renderChart(){
   var marks=[], base=parseD(START).getTime();
   for(var wk=1; wk*7<=T; wk++) marks.push(['第'+wk+'周', ymd(new Date(base+wk*7*86400000))]);
   marks.push(['终点', END]);
+  marks.push(['结算', SETTLE]);
   for(var n=0;n<marks.length;n++){
     var md=marks[n][1], exp=expectedWeight(p,md);
     var act='';
@@ -955,7 +966,7 @@ function renderCal(){
   var grid=document.getElementById('calGrid');
   var h='';
   ['日','一','二','三','四','五','六'].forEach(function(w){h+='<div class="hd">'+w+'</div>';});
-  var s=parseD(START), e=parseD(END), t=todayStr();
+  var s=parseD(START), e=parseD(SETTLE), t=todayStr();
   var d=new Date(s);
   // 前面补空
   for(var k=0;k<d.getDay();k++) h+='<div class="cell out"></div>';
@@ -965,6 +976,7 @@ function renderCal(){
     var cls='cell';
     if(d>t){} else if(r[ds]){ cls+=' done'; done++; }
     else if(ds<t){ cls+=' miss'; miss++; }
+    if(ds===SETTLE) cls+=' settle';
     if(ds===t) cls+=' today';
     var w = r[ds] ? '<i>'+r[ds].w.toFixed(1)+'</i>' : '';
     h+='<div class="'+cls+'"><b>'+d.getDate()+'</b>'+w+'</div>';
