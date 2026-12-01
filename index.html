@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ff7eb3">
-<title>🍑 秋日减重挑战 10.27-11.27</title>
+<title>🍑 减重挑战打卡</title>
 <style>
   :root{
     --pink:#ff7eb3; --pink2:#ff9ecd; --purple:#a78bfa; --green:#34d399;
@@ -200,7 +200,7 @@
   <div class="h-top">
     <div>
       <div class="h-title">🍑 秋日减重挑战</div>
-      <div class="h-sub">10月27日 — 11月27日 · 32天冲刺</div>
+      <div class="h-sub" id="hSub">—</div>
     </div>
     <div class="cd"><b id="cdDays">--</b><span>剩余天数</span></div>
   </div>
@@ -211,14 +211,7 @@
   <div class="bar-wrap"><i class="bar-in" id="timeBar" style="width:0%"></i></div>
 </header>
 
-<div class="pswitch">
-  <div class="pbtn on" data-p="杨莉荣" onclick="switchPerson('杨莉荣')">
-    <div class="nm">🌸 杨莉荣</div><div class="tg">60.9 → 57.0 kg</div>
-  </div>
-  <div class="pbtn" data-p="李婷婷" onclick="switchPerson('李婷婷')">
-    <div class="nm">🍀 李婷婷</div><div class="tg">58.35 → 55.0 kg</div>
-  </div>
-</div>
+<div class="pswitch" id="pswitch"></div>
 
 <main>
 
@@ -228,7 +221,7 @@
     <div class="card">
       <h3>🏆 实时 PK 榜 <span id="syncStatus" class="sync" onclick="syncNow(false)" style="cursor:pointer">未开启</span></h3>
       <div id="pkBox"></div>
-      <div class="note" id="syncNote">☁️ 开启云同步后，两人进度实时互通</div>
+      <div class="note" id="syncNote">☁️ 开启云同步后，三人进度实时互通</div>
       <div class="note" id="pendingNote" style="display:none;background:#fffbeb;border:1px solid #fde68a;color:#92400e"></div>
     </div>
 
@@ -358,7 +351,7 @@
       <div class="cal" id="calGrid"></div>
       <div class="note">
         🟢 已打卡　　🔴 漏打卡　　⚪ 未来/未到<br>
-        目标：32天全勤打卡，漏打一次罚红包 🧧 由群里约定
+        目标：全程全勤打卡 + 每周运动 3 次，漏打一次罚红包 🧧 由群里约定
       </div>
     </div>
     <div class="card">
@@ -376,7 +369,7 @@
     <div class="card">
       <h3>🎯 目标拆解</h3>
       <table class="pt" id="planTable"></table>
-      <div class="note">※ 匀速达标法：总减重量 ÷ 32天，建议前两周多减一点，给平台期留缓冲。</div>
+      <div class="note" id="planNote">※ 匀速达标法：总减重量 ÷ 总天数，建议前两周多减一点，给平台期留缓冲。</div>
     </div>
 
     <div class="card">
@@ -420,19 +413,19 @@
     </div>
 
     <div class="card">
-      <h3>🏃‍♀️ 每周运动安排</h3>
+      <h3>🏃‍♀️ 每周运动安排 <span class="tag">硬性要求</span></h3>
+      <div class="note" style="background:#fff0f6;border-color:#ffc9dd;color:#be185d;font-weight:700">
+        🎯 每周至少运动 <b>3 次</b> · 单次 <b>30 分钟起</b> · 完成后<b>群里打卡</b>晒记录 📸
+      </div>
       <table class="pt">
-        <tr><th>星期</th><th>内容</th><th>时长</th></tr>
-        <tr><td>周一</td><td>快走 / 慢跑 / 跳绳</td><td>40分钟</td></tr>
-        <tr><td>周二</td><td>帕梅拉/周六野 全身燃脂</td><td>30分钟</td></tr>
-        <tr><td>周三</td><td>休息 / 拉伸瑜伽</td><td>20分钟</td></tr>
-        <tr><td>周四</td><td>快走 / 爬楼梯 / 椭圆机</td><td>40分钟</td></tr>
-        <tr><td>周五</td><td>臀腿+核心力量（深蹲/臀桥/平板）</td><td>35分钟</td></tr>
-        <tr><td>周六</td><td>户外活动：爬山/骑行/逛商场</td><td>60分钟+</td></tr>
-        <tr><td>周日</td><td>休息 + 称重复盘</td><td>—</td></tr>
+        <tr><th>次数</th><th>建议安排</th><th>内容</th><th>时长</th></tr>
+        <tr><td>第1次</td><td>周一 / 周二</td><td>快走 / 慢跑 / 跳绳 / 帕梅拉燃脂</td><td>≥30分钟</td></tr>
+        <tr><td>第2次</td><td>周三 / 周四</td><td>力量训练：深蹲/臀桥/平板/爬楼梯</td><td>≥30分钟</td></tr>
+        <tr><td>第3次</td><td>周六 / 周日</td><td>户外：爬山 / 骑行 / 长距离快走</td><td>≥30分钟</td></tr>
       </table>
       <div class="note">
-        💡 新手不必强求高强度：<b>每天8000-10000步</b> 是底线，比什么都管用。<br>
+        💡 每周 3 次是底线，多练不封顶；<b>每次满 30 分钟才算数</b>，群里发运动打卡记录。<br>
+        💡 没打卡的运动按漏卡处理，群里发红包 🧧；新手每天 8000-10000 步是加分项。<br>
         💡 运动后别"补偿性进食"，出汗≠消耗很多热量。
       </div>
     </div>
@@ -450,17 +443,18 @@
       <div class="plan-sec">
         <h4>💰 罚款计算</h4>
         <ul>
-          <li>到期日：<b>11月27日</b>（以当天晨重为准）</li>
+          <li>到期日：<b id="ruleEnd">—</b>（以当天晨重为准）</li>
           <li>未达标罚款上限：<b>500 元</b></li>
           <li>公式：罚款 = 未达标斤数 ÷ 应减斤数 × 500 元</li>
-          <li>例：杨莉荣应减7.8斤，若只减3.9斤 → 罚 (7.8-3.9)/7.8×500 = <b>250元</b></li>
+          <li>例：<span id="fineExample">—</span></li>
           <li>超额完成不奖励现金，奖励好身材 ✨</li>
         </ul>
       </div>
       <div class="plan-sec">
-        <h4>🧧 附加约定（建议）</h4>
+        <h4>🧧 附加约定</h4>
         <ul>
           <li>漏打卡 1 次 → 群里发 10 元红包</li>
+          <li><b>每周运动 3 次、单次 ≥30 分钟，群里打卡</b> → 少一次同样发 10 元红包</li>
           <li>连续打卡 7 天 → 群友点赞 + 免发红包一次</li>
           <li>中途放弃 / 数据造假 → 直接罚满 500 元</li>
         </ul>
@@ -492,12 +486,15 @@
 
 <script>
 /* ============ 基础配置 ============ */
-var START = '2026-10-27', END = '2026-11-27', FINE = 500;
+var START = '2026-12-01', END = '2026-12-31', FINE = 500;
 var PEOPLE = {
-  '杨莉荣': {start:60.9,  goal:57.0},
-  '李婷婷': {start:58.35, goal:55.0}
+  '林莘妮': {start:64.95, goal:61.0, emoji:'🦋'},
+  '杨莉荣': {start:57.55, goal:54.0, emoji:'🌸'},
+  '李婷婷': {start:55.0,  goal:53.0, emoji:'🍀'}
 };
+var NAMES = ['林莘妮','杨莉荣','李婷婷'];   // 加人只需改这里 + 上方 PEOPLE
 var cur = '杨莉荣';
+var STORE_KEY = 'wl_challenge_v2';   // 新一期独立存储，旧数据留在 v1 归档
 var photoData = '';
 var GIST_ID = 'f23e79ef9614839581d7737758225938';   // 云端数据仓（真实 ID，勿改）
 var ghToken = '';
@@ -636,7 +633,7 @@ function syncNow(silent){
         if(ok){ try{ localStorage.setItem('wl_last_sync', String(Date.now())); }catch(e){} }
         setStatus(ok?'ok':'off');
         renderAll();
-        if(!silent) toast(ok? ('☁️ 已同步（'+ch.n+'通道），两人进度互通') : '上传失败，已存本机');
+        if(!silent) toast(ok? ('☁️ 已同步（'+ch.n+'通道），三人进度互通') : '上传失败，已存本机');
       });
     });
   })();
@@ -657,16 +654,16 @@ function pad(n){return n<10?'0'+n:''+n;}
 function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function parseD(s){var a=s.split('-');return new Date(+a[0], +a[1]-1, +a[2]);}
 function diffDays(a,b){ return Math.round((parseD(b)-parseD(a))/86400000); }
-function totalDays(){ return diffDays(START, END); }        // 32
+function totalDays(){ return diffDays(START, END); }        // 动态
 function todayStr(){ return ymd(new Date()); }
 function nowTime(){ var d=new Date(); return pad(d.getHours())+':'+pad(d.getMinutes()); }
 
 /* ============ 数据存取 ============ */
 function loadAll(){
-  try{ return JSON.parse(localStorage.getItem('wl_challenge_v1')||'{}'); }catch(e){ return {}; }
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); }catch(e){ return {}; }
 }
 function saveAll(db){
-  try{ localStorage.setItem('wl_challenge_v1', JSON.stringify(db)); return true; }
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(db)); return true; }
   catch(e){ toast('存储空间不足，照片可能未保存，请导出备份'); return false; }
 }
 function recs(p){ var db=loadAll(); return (db[p]&&db[p].records)||{}; }
@@ -716,7 +713,35 @@ function expectedWeight(p, dateStr){
 
 /* ============ 渲染 ============ */
 function renderAll(){
-  renderHeader(); renderPK(); renderMiss(); renderStats(); renderList(); renderChart(); renderCal(); renderPlanTable();
+  renderSwitch(); renderHeader(); renderStatic(); renderPK(); renderMiss(); renderStats(); renderList(); renderChart(); renderCal(); renderPlanTable();
+}
+
+/* ============ 动态人名切换 & 日期文案 ============ */
+function renderSwitch(){
+  var box=document.getElementById('pswitch'); if(!box) return;
+  var h='';
+  NAMES.forEach(function(p){
+    var c=PEOPLE[p];
+    h+='<div class="pbtn'+(p===cur?' on':'')+'" data-p="'+p+'" onclick="switchPerson(\''+p+'\')">'
+      + '<div class="nm">'+c.emoji+' '+p+'</div><div class="tg">'+c.start+' → '+c.goal+' kg</div></div>';
+  });
+  box.innerHTML=h;
+}
+function renderStatic(){
+  var T=totalDays();
+  var sm=+START.slice(5,7), sd=+START.slice(8,10), em=+END.slice(5,7), ed=+END.slice(8,10);
+  document.title='🍑 减重挑战 '+sm+'.'+sd+'-'+em+'.'+ed;
+  var hs=document.getElementById('hSub');
+  if(hs) hs.textContent=sm+'月'+sd+'日 — '+em+'月'+ed+'日 · '+(T+1)+'天冲刺';
+  var pn=document.getElementById('planNote');
+  if(pn) pn.innerHTML='※ 匀速达标法：总减重量 ÷ '+(T+1)+'天，建议前两周多减一点，给平台期留缓冲。';
+  var re=document.getElementById('ruleEnd');
+  if(re) re.textContent=em+'月'+ed+'日';
+  var fe=document.getElementById('fineExample');
+  if(fe){
+    var c=PEOPLE['杨莉荣'], need=(c.start-c.goal)*2, half=(need/2).toFixed(2);
+    fe.innerHTML='杨莉荣应减'+need.toFixed(1)+'斤，若只减'+half+'斤 → 罚 ('+need.toFixed(1)+'-'+half+')/'+need.toFixed(1)+'×500 = <b>250元</b>';
+  }
 }
 
 /* ============ 漏打卡提醒 ============ */
@@ -899,7 +924,8 @@ function renderChart(){
     s+='<circle cx="'+X(pts[m].d)+'" cy="'+Y(pts[m].w)+'" r="3" fill="#fff" stroke="#a78bfa" stroke-width="2"/>';
   }
   // X轴标签
-  [START, '2026-11-05', '2026-11-15', '2026-11-27'].forEach(function(dd,i){
+  [0, Math.round(T/3), Math.round(T*2/3), T].forEach(function(off){
+    var dd=ymd(new Date(parseD(START).getTime()+off*86400000));
     s+='<text x="'+X(dd)+'" y="'+(H-8)+'" font-size="8.5" fill="#c9b6bf" text-anchor="middle">'+dd.slice(5)+'</text>';
   });
   s+='</svg>';
@@ -907,7 +933,9 @@ function renderChart(){
 
   // 分段表
   var wt='<table class="pt"><tr><th>节点</th><th>日期</th><th>应达(kg)</th><th>实际(kg)</th><th>评价</th></tr>';
-  var marks=[['第1周','2026-11-02'],['第2周','2026-11-09'],['第3周','2026-11-16'],['第4周','2026-11-23'],['终点','2026-11-27']];
+  var marks=[], base=parseD(START).getTime();
+  for(var wk=1; wk*7<=T; wk++) marks.push(['第'+wk+'周', ymd(new Date(base+wk*7*86400000))]);
+  marks.push(['终点', END]);
   for(var n=0;n<marks.length;n++){
     var md=marks[n][1], exp=expectedWeight(p,md);
     var act='';
@@ -950,39 +978,41 @@ function renderCal(){
 }
 
 function renderPlanTable(){
+  var T=totalDays(), D=T+1;
   var h='<tr><th>姓名</th><th>起始</th><th>目标</th><th>应减(斤)</th><th>每天</th><th>每周</th><th>每斤价</th></tr>';
-  ['杨莉荣','李婷婷'].forEach(function(p){
+  NAMES.forEach(function(p){
     var c=PEOPLE[p], need=(c.start-c.goal)*2;
-    h+='<tr><td>'+p+'</td><td>'+c.start+'</td><td>'+c.goal+'</td><td><b>'+need.toFixed(1)+'</b></td>'
-      +'<td>'+(need/32).toFixed(2)+'斤</td><td>'+(need/32*7).toFixed(2)+'斤</td><td>¥'+(FINE/need).toFixed(1)+'</td></tr>';
+    h+='<tr><td>'+c.emoji+' '+p+'</td><td>'+c.start+'</td><td>'+c.goal+'</td><td><b>'+need.toFixed(1)+'</b></td>'
+      +'<td>'+(need/D).toFixed(2)+'斤</td><td>'+(need/D*7).toFixed(2)+'斤</td><td>¥'+(FINE/need).toFixed(1)+'</td></tr>';
   });
   document.getElementById('planTable').innerHTML=h;
 }
 
 function renderPK(){
   var box=document.getElementById('pkBox'); if(!box) return;
-  var names=['杨莉荣','李婷婷'], h='', rates={};
-  names.forEach(function(p){
+  var h='', rates={};
+  NAMES.forEach(function(p){
     var s=stats(p); rates[p]=s.rate;
-    var last=latest(p);
     h+='<div class="pk">'
-      + '<span class="who">'+(p==='杨莉荣'?'🌸':'🍀')+'<br>'+p+'</span>'
+      + '<span class="who">'+PEOPLE[p].emoji+'<br>'+p+'</span>'
       + '<span class="pb"><i style="width:'+Math.round(s.rate*100)+'%"></i></span>'
       + '<span class="num">已减'+(s.lost*2).toFixed(1)+'斤<br>'+Math.round(s.rate*100)+'% · 罚¥'+s.fine+'</span>'
       + '</div>';
   });
-  var a=rates['杨莉荣'], b=rates['李婷婷'];
-  var lead = Math.abs(a-b)<0.001 ? '🤝 暂时平手' : (a>b?'🌸 杨莉荣 领先':'🍀 李婷婷 领先');
-  var gap = Math.abs(a-b)*((PEOPLE['杨莉荣'].start-PEOPLE['杨莉荣'].goal)*2);
+  var sorted=NAMES.slice().sort(function(a,b){return rates[b]-rates[a];});
+  var top=sorted[0], low=sorted[sorted.length-1];
+  var allEq=Math.abs(rates[top]-rates[low])<0.001;
+  var lead = allEq ? '🤝 暂时平手' : (PEOPLE[top].emoji+' '+top+' 领先');
+  var gap = Math.abs(rates[top]-rates[low])*100;
   h+='<div style="text-align:center;font-size:13px;margin-top:12px;font-weight:800;color:var(--pink)">'
-    + lead + (Math.abs(a-b)<0.001?'':'　（差 '+gap.toFixed(1)+' 斤）') + ' 👑</div>';
+    + lead + (allEq?'':'　（完成率差 '+gap.toFixed(0)+'%）') + ' 👑</div>';
   box.innerHTML=h;
 
   var on = !!(GIST_ID && getToken());
   var pn = pendingCount();
   document.getElementById('syncNote').innerHTML = !on
     ? '⚠️ 未开启云同步，当前只看得到本机数据。去下方「☁️ 云同步」填密钥'
-    : (pn>0 ? '📦 有 <b>'+pn+'</b> 条记录存在本机待上传，联网后自动补传，<b>不用重新填</b>' : '☁️ 云同步已开启：打卡自动上传，两人实时互通');
+    : (pn>0 ? '📦 有 <b>'+pn+'</b> 条记录存在本机待上传，联网后自动补传，<b>不用重新填</b>' : '☁️ 云同步已开启：打卡自动上传，三人实时互通');
   var ln=document.getElementById('lastSyncNote');
   if(ln){
     var ls=0; try{ ls=+(localStorage.getItem('wl_last_sync')||0); }catch(e){}
@@ -1070,7 +1100,7 @@ function fallbackCopy(txt){
 /* ============ 同步码（不依赖任何网络接口） ============ */
 function encodeSync(){
   var db=loadAll(), parts=[];
-  var names=['杨莉荣','李婷婷'], seen={};
+  var names=NAMES.slice(), seen={};
   for(var q0 in db){ if(names.indexOf(q0)<0) names.push(q0); }
   for(var i=0;i<names.length;i++){
     var p=names[i]; if(seen[p]) continue; seen[p]=1;
